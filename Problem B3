@@ -1,1 +1,47 @@
 // Problem 3
+#include <iostream>
+using namespace std;
+
+void swapInts(int& a, int& b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+void sortArrayByParityII(int nums[], int n) {
+
+    int* even = nums;
+    int* odd = nums + 1;
+
+    while (even < nums + n && odd < nums + n) {
+
+        while (even < nums + n && *even % 2 == 0)
+            even += 2;
+
+        while (odd < nums + n && *odd % 2 != 0)
+            odd += 2;
+
+        if (even < nums + n && odd < nums + n) {
+            swapInts(*even, *odd);
+            even += 2;
+            odd += 2;
+        }
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int nums[20000];
+
+    for (int* p = nums; p != nums + n; p++)
+        cin >> *p;
+
+    sortArrayByParityII(nums, n);
+
+    for (int* p = nums; p != nums + n; p++)
+        cout << *p << " ";
+
+    return 0;
+}
