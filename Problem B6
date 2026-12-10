@@ -1,0 +1,33 @@
+// Problem 6
+#include <iostream>
+
+using namespace std;
+int removeDuplicates(int nums[], int n) {
+    if (n <= 2)
+        return n;
+    int* read = nums + 2;
+    int* write = nums + 2;
+    while (read < nums + n) {
+        if (*read != *(write - 2)) {
+            *write = *read;
+            write++;
+       }
+        read++;
+}
+return write - nums;
+}
+
+int main() {
+
+    int n;
+    cin >> n;
+    int nums[30000];
+    for (int* p = nums; p < nums + n; p++)
+        cin >> *p;
+    int length = removeDuplicates(nums, n);
+    cout << length << endl;
+    for (int* p = nums; p < nums + length; p++)
+        cout << *p << " ";
+
+    return 0;
+}
