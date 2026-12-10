@@ -1,0 +1,52 @@
+// Problem 1
+#include <iostream>
+using namespace std;
+
+void twoLargestTwoSmallest(int nums[], int n, int& max1, int& max2, int& min1, int& min2);
+int maxProductDifference(int nums[], int n);
+
+int main() {
+    int n, nums[10000];
+    cin >> n;
+    for (int* p = nums; p < nums+n; p++) {
+        cin >> *p;
+    }
+    cout << maxProductDifference(nums, n);
+    return 0;
+}
+
+void twoLargestTwoSmallest(int nums[], int n, int& max1, int& max2, int& min1, int& min2) {
+    if (*nums > *nums+1) {
+        max1 = *nums;
+        max2 = *nums+1;
+        min1 = *nums+1;
+        min2 = *nums;
+    } else {
+        max1 = *nums+1;
+        max2 = *nums;
+        min1 = *nums;
+        min2 = *nums+1;
+    }
+
+    for (int* p = nums+2; p < nums+n; p++) {
+        if (*p > max1) {
+            max2 = max1;
+            max1 = *p;
+        } else if (*p > max2) {
+            max2 = *p;
+        }
+        if (*p < min1) {
+            min2 = min1;
+            min1 = *p;
+        } else if (*p < min2) {
+            min2 = *p;
+
+        }
+    }
+}
+
+int maxProductDifference(int nums[], int n) {
+    int max1, max2, min1, min2;
+    twoLargestTwoSmallest(nums, n, max1, max2, min1, min2);
+    return max1 * max2 - min1 * min2;
+}
