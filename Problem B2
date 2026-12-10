@@ -21,7 +21,7 @@ bool validMountainArray(int arr[], int n) {
     int c;
     int* left = arr;
     int* right = arr+n-1;
-    while (left < arr+n-1 && *left > *(left+1)) {
+    while (left < arr+n-1 && *left < *(left+1)) {
         left++;
     }
 
